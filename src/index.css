@@ -1,0 +1,197 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Default: Purple Dream */
+  --brand-primary: #7655D9;
+  --brand-primary-hover: #6342C7;
+  --brand-secondary: #4387F5;
+  --brand-soft: #F0EDFF;
+  --brand-navy: #172554;
+  --brand-contrast: #FFFFFF;
+
+  --surface-canvas: #F8FAFC;
+  --surface-card: #FFFFFF;
+  --surface-muted: #F1F5F9;
+  --border-hairline: #E2E8F0;
+  --text-main: #1E293B;
+  --text-muted: #64748B;
+}
+
+.dark {
+  --surface-canvas: #0B1120;
+  --surface-card: #111827;
+  --surface-muted: #1E293B;
+  --border-hairline: #1F2937;
+  --text-main: #F1F5F9;
+  --text-muted: #94A3B8;
+  --brand-soft: rgba(118, 85, 217, 0.16);
+}
+
+/* Theme presets */
+[data-theme="purple-dream"] {
+  --brand-primary: #7655D9;
+  --brand-primary-hover: #6342C7;
+  --brand-secondary: #4387F5;
+  --brand-soft: #F0EDFF;
+  --brand-navy: #172554;
+}
+.dark[data-theme="purple-dream"] {
+  --brand-soft: rgba(118, 85, 217, 0.18);
+}
+
+[data-theme="ocean-blue"] {
+  --brand-primary: #2563EB;
+  --brand-primary-hover: #1D4ED8;
+  --brand-secondary: #0891B2;
+  --brand-soft: #EFF6FF;
+  --brand-navy: #0F2942;
+}
+.dark[data-theme="ocean-blue"] {
+  --brand-soft: rgba(37, 99, 235, 0.18);
+}
+
+[data-theme="emerald-green"] {
+  --brand-primary: #059669;
+  --brand-primary-hover: #047857;
+  --brand-secondary: #0D9488;
+  --brand-soft: #ECFDF5;
+  --brand-navy: #064E3B;
+}
+.dark[data-theme="emerald-green"] {
+  --brand-soft: rgba(5, 150, 105, 0.18);
+}
+
+[data-theme="sunset-orange"] {
+  --brand-primary: #EA580C;
+  --brand-primary-hover: #C2410C;
+  --brand-secondary: #D97706;
+  --brand-soft: #FFF7ED;
+  --brand-navy: #431407;
+}
+.dark[data-theme="sunset-orange"] {
+  --brand-soft: rgba(234, 88, 12, 0.18);
+}
+
+[data-theme="rose-pink"] {
+  --brand-primary: #E11D48;
+  --brand-primary-hover: #BE123C;
+  --brand-secondary: #DB2777;
+  --brand-soft: #FFF1F2;
+  --brand-navy: #4C0519;
+}
+.dark[data-theme="rose-pink"] {
+  --brand-soft: rgba(225, 29, 72, 0.18);
+}
+
+[data-theme="midnight-dark"] {
+  --brand-primary: #6366F1;
+  --brand-primary-hover: #4F46E5;
+  --brand-secondary: #38BDF8;
+  --brand-soft: rgba(99, 102, 241, 0.18);
+  --brand-navy: #0F172A;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: var(--surface-canvas);
+    color: var(--text-main);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button, a, select, input, textarea {
+    outline-color: var(--brand-primary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Custom utility classes driven by theme tokens */
+.bg-brand {
+  background-color: var(--brand-primary);
+}
+.bg-brand:hover {
+  background-color: var(--brand-primary-hover);
+}
+.text-brand {
+  color: var(--brand-primary);
+}
+.bg-brand-soft {
+  background-color: var(--brand-soft);
+}
+.border-brand {
+  border-color: var(--brand-primary);
+}
+.ring-brand {
+  --tw-ring-color: var(--brand-primary);
+}
+
+/* Realistic scrollbar for CV studio & workspace */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.25);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(100, 116, 139, 0.45);
+}
+
+/* Print / A4 Preview Styling */
+.cv-a4-sheet {
+  width: 210mm;
+  min-height: 297mm;
+  background: #ffffff;
+  color: #1e293b;
+  box-shadow: 0 20px 50px -12px rgba(15, 23, 42, 0.22);
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.cv-page-break-guide {
+  position: relative;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .cv-a4-sheet, .cv-a4-sheet * {
+    visibility: visible;
+  }
+  .cv-a4-sheet {
+    position: absolute;
+    left: 0;
+    top: 0;
+    box-shadow: none;
+  }
+}

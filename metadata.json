@@ -1,0 +1,6 @@
+{
+  "name": "CareerMate AI",
+  "description": "AI-powered career readiness platform for university students and fresh graduates in Pakistan, featuring CV analysis, job matching, skill gap planning, mock interviews, career roadmaps, and a live CV Design Studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
